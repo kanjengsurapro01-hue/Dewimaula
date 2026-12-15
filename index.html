@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#312e81">
+  <title>KAS KELAS PGSD 005 — PPG PGSD Kelas 5</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234338ca'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EK5%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+</head>
+<body>
+  <!-- OVERLAY LOGIN AWAL -->
+  <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginJudul">
+    <div class="bg-doodles" aria-hidden="true">
+      <span class="doodle d1">🪙</span>
+      <span class="doodle d2">📚</span>
+      <span class="doodle d3">✨</span>
+      <span class="doodle d4">🎓</span>
+      <span class="doodle d5">✏️</span>
+      <span class="doodle d6">💰</span>
+      <span class="doodle d7">🌟</span>
+      <span class="doodle d8">📖</span>
+    </div>
+
+    <div class="login-card">
+      <div class="logo-strip" aria-label="Logo resmi instansi">
+        <img src="tut-wuri-handayani-logo-with-white-text-png-b461.png" alt="Tut Wuri Handayani" class="inst-logo">
+        <img src="universitas-muhammadiyah-malang-logo-png_seeklogo-265503%20(1).png" alt="Universitas Muhammadiyah Malang" class="inst-logo">
+        <img src="Logo%20PPG%20Calon%20Guru.png" alt="PPG Calon Guru" class="inst-logo inst-wide">
+        <img src="LOGO-BERMUTU.png" alt="Pendidikan Bermutu Untuk Semua" class="inst-logo inst-wide">
+      </div>
+
+      <div class="login-brand">
+        <div class="mascot-wrap" aria-hidden="true">
+          <span class="mascot-sparkle s1">✨</span>
+          <span class="mascot-sparkle s2">⭐</span>
+          <svg class="mascot-svg" viewBox="0 0 96 96" width="78" height="78">
+            <!-- Koin emas memantul -->
+            <g class="coin-anim">
+              <circle cx="48" cy="18" r="11" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/>
+              <text x="48" y="22.5" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Rp</text>
+            </g>
+            <!-- Kantong kas imut -->
+            <path d="M35 34 C35 28, 61 28, 61 34 L57 41 L39 41 Z" fill="#4f46e5"/>
+            <rect x="36" y="38" width="24" height="5" rx="2.5" fill="#fbbf24"/>
+            <path d="M38 42 C24 46, 20 62, 24 75 C27 83, 36 86, 48 86 C60 86, 69 83, 72 75 C76 62, 72 46, 58 42 Z" fill="#4338ca" stroke="#312e81" stroke-width="2.5"/>
+            <!-- Wajah lucu -->
+            <g class="mascot-eyes">
+              <circle cx="40" cy="61" r="3.4" fill="#ffffff"/>
+              <circle cx="56" cy="61" r="3.4" fill="#ffffff"/>
+              <circle cx="41" cy="60.5" r="1.4" fill="#0f172a"/>
+              <circle cx="57" cy="60.5" r="1.4" fill="#0f172a"/>
+            </g>
+            <ellipse cx="33.5" cy="66" rx="3.8" ry="2.2" fill="#f472b6" opacity="0.75"/>
+            <ellipse cx="62.5" cy="66" rx="3.8" ry="2.2" fill="#f472b6" opacity="0.75"/>
+            <path d="M43 68 Q48 73 53 68" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 id="loginJudul">KAS KELAS PGSD 005</h1>
+        <p class="login-sub">PPG PGSD Kelas 5 • Universitas Muhammadiyah Malang</p>
+        <p class="login-sub-fee">Iuran Rp10.000 / Minggu</p>
+      </div>
+
+      <div class="warning-banner" role="note">
+        <span class="warning-icon" aria-hidden="true">⚠️</span>
+        <div>
+          <strong>PERHATIAN:</strong> Pembayaran <strong>CASH ONLY (Tunai Saja)</strong> langsung ke Bendahara Kelas.
+        </div>
+      </div>
+
+      <div class="login-tabs" role="tablist" aria-label="Pilih mode akses">
+        <button type="button" id="tabAnggota" class="login-tab aktif" role="tab" aria-selected="true" data-mode="anggota">
+          <span class="tab-title">Anggota Kelas</span>
+          <span class="tab-desc">Hanya Lihat / Read-Only</span>
+        </button>
+        <button type="button" id="tabPengurus" class="login-tab" role="tab" aria-selected="false" data-mode="pengurus">
+          <span class="tab-title">Pengurus Kelas</span>
+          <span class="tab-desc">Akses Penuh</span>
+        </button>
+      </div>
+
+      <!-- Panel Login Anggota -->
+      <form id="formAnggota" class="login-panel" autocomplete="off">
+        <label class="field-label" for="inputNamaAnggota">Ketik Nama Lengkap Anda</label>
+        <div class="autocomplete-wrap">
+          <input
+            type="text"
+            id="inputNamaAnggota"
+            class="field-input"
+            placeholder="Contoh: Tri Maulid Dyah..."
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="daftarSaranNama"
+          >
+          <ul id="daftarSaranNama" class="saran-list" role="listbox" hidden></ul>
+        </div>
+        <p class="field-hint" id="hintAnggota">Pilih nama dari daftar saran atau ketik nama lengkap (huruf besar/kecil bebas).</p>
+        <button type="submit" class="btn btn-primary btn-block" id="btnMasukAnggota">Masuk &amp; Cek Kas Saya</button>
+        <p id="errorAnggota" class="login-error" role="alert"></p>
+      </form>
+
+      <!-- Panel Login Pengurus -->
+      <form id="formPengurus" class="login-panel" hidden>
+        <label class="field-label" for="inputUsername">Username Pengurus</label>
+        <input
+          type="text"
+          id="inputUsername"
+          class="field-input"
+          placeholder="Contoh: bendahara1"
+          autocomplete="username"
+        >
+        <label class="field-label" for="inputPassword">Kata Sandi</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="inputPassword"
+            class="field-input"
+            placeholder="Masukkan kata sandi"
+            autocomplete="current-password"
+          >
+          <button type="button" id="btnTogglePass" class="btn-eye" aria-label="Tampilkan atau sembunyikan kata sandi" title="Intip kata sandi">
+            <svg id="eyeIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeIconClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btnMasukPengurus">Masuk sebagai Pengurus</button>
+        <p id="errorPengurus" class="login-error" role="alert"></p>
+        <div id="demoNoticeLogin" class="demo-notice" hidden>
+          <strong>Mode Demo Lokal:</strong> Link Google Sheets (<code>GOOGLE_SCRIPT_URL</code>) di <code>app.js</code> belum diisi, jadi data masih tersimpan di browser ini saja. Masuk dengan akun pengurus (<code>ketuakelas</code>, <code>sekertaris</code>, <code>bendahara1</code>, atau <code>bendahara2</code>).
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD UTAMA -->
+  <div id="dashboard" class="dashboard" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="topbar-title-row">
+            <div class="topbar-mascot" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44">
+                <g class="coin-anim">
+                  <circle cx="32" cy="12" r="8" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                  <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="800" fill="#78350f">Rp</text>
+                </g>
+                <path d="M24 25 C20 29, 17 39, 19 49 C21 55, 26 57, 32 57 C38 57, 43 55, 45 49 C47 39, 44 29, 40 25 Z" fill="#6366f1" stroke="#e0e7ff" stroke-width="2"/>
+                <rect x="24" y="22" width="16" height="4" rx="2" fill="#fbbf24"/>
+                <g class="mascot-eyes">
+                  <circle cx="27" cy="39" r="2.5" fill="#ffffff"/>
+                  <circle cx="37" cy="39" r="2.5" fill="#ffffff"/>
+                </g>
+                <path d="M28 45 Q32 48.5 36 45" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="header-logos-pill" aria-label="Logo instansi">
+                <img src="tut-wuri-handayani-logo-with-white-text-png-b461.png" alt="Tut Wuri Handayani">
+                <img src="universitas-muhammadiyah-malang-logo-png_seeklogo-265503%20(1).png" alt="UMM">
+                <img src="Logo%20PPG%20Calon%20Guru.png" alt="PPG Calon Guru" class="wide">
+                <img src="LOGO-BERMUTU.png" alt="Pendidikan Bermutu Untuk Semua" class="wide">
+              </div>
+              <h1 class="topbar-title">KAS KELAS PGSD 005</h1>
+              <div class="topbar-meta">
+                <span id="badgeCashOnly" class="badge-cash">CASH ONLY ke Bendahara</span>
+                <span id="infoSesi" class="sesi-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="infoTanggalHeader" class="header-date"></span>
+          <button type="button" id="btnToggleGerak" class="btn btn-outline-light btn-sm" title="Nyalakan atau matikan animasi gerak">✨ Gerak: ON</button>
+          <button type="button" id="btnKeluar" class="btn btn-outline-light btn-sm">Keluar / Ganti Akses</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner" hidden>
+      MODE DEMO LOKAL — Data tersimpan sementara di browser ini. Isi <code>GOOGLE_SCRIPT_URL</code> di <code>app.js</code> agar terhubung ke Google Sheets.
+    </div>
+
+    <nav class="subnav" aria-label="Navigasi bagian">
+      <div class="subnav-inner">
+        <a href="#kasSection" class="subnav-link">📋 Matriks Kas</a>
+        <a href="#transaksiSection" class="subnav-link">💸 Pemasukan &amp; Pengeluaran</a>
+        <a href="#pengurusSection" id="navLinkPengurus" class="subnav-link pengurus-only" hidden>⚙️ Kelola &amp; Ekspor</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- KARTU SOROTAN PERSONAL (KHUSUS ANGGOTA) -->
+      <section id="personalCard" class="card personal-card" hidden></section>
+
+      <!-- KARTU RINGKASAN KEUANGAN KELAS -->
+      <section id="summarySection" class="summary-grid" aria-label="Ringkasan keuangan kelas"></section>
+
+      <!-- BAGIAN 1: TABEL MATRIKS KAS KELAS -->
+      <section id="kasSection" class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Tabel Matriks Kas Kelas</h2>
+            <p class="section-sub" id="kasSubInfo">Memuat jadwal minggu...</p>
+          </div>
+          <div class="section-actions pengurus-only" id="kasQuickActions" hidden>
+            <button type="button" id="btnMuat25Top" class="btn btn-amber btn-sm" hidden>✨ Muat 25 Nama Awal</button>
+            <button type="button" id="btnSalinWA" class="btn btn-emerald btn-sm">📋 Salin Daftar Penunggak</button>
+          </div>
+        </div>
+
+        <div class="legend-bar" aria-label="Keterangan warna tabel">
+          <span class="legend-item"><i class="dot dot-lunas"></i> Lunas (hijau)</span>
+          <span class="legend-item"><i class="dot dot-kini"></i> Minggu Berjalan</span>
+          <span class="legend-item"><i class="dot dot-tunggak"></i> Belum Bayar (ditagih)</span>
+          <span class="legend-item"><i class="dot dot-libur"></i> Minggu Libur (tidak ditagih)</span>
+        </div>
+
+        <div id="matrixWrap" class="matrix-wrap" tabindex="0"></div>
+      </section>
+
+      <!-- BAGIAN 2: PEMASUKAN LAIN & PENGELUARAN -->
+      <section id="transaksiSection" class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Pemasukan Lain &amp; Pengeluaran</h2>
+            <p class="section-sub">Catatan kas non-iuran diurutkan dari tanggal terbaru.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter riwayat transaksi">
+            <button type="button" class="filter-btn aktif" data-filter="semua">Semua</button>
+            <button type="button" class="filter-btn" data-filter="pemasukan">Pemasukan Lain</button>
+            <button type="button" class="filter-btn" data-filter="pengeluaran">Pengeluaran</button>
+          </div>
+        </div>
+
+        <!-- Form tambah transaksi (Khusus Pengurus) -->
+        <form id="formTransaksi" class="trx-form pengurus-only" hidden>
+          <div class="trx-form-grid">
+            <div>
+              <label class="field-label" for="trxTanggal">Tanggal</label>
+              <input type="date" id="trxTanggal" class="field-input" required>
+            </div>
+            <div>
+              <label class="field-label" for="trxJenis">Jenis Transaksi</label>
+              <select id="trxJenis" class="field-input" required>
+                <option value="pengeluaran">Pengeluaran</option>
+                <option value="pemasukan">Pemasukan Lain</option>
+              </select>
+            </div>
+            <div class="trx-ket-col">
+              <label class="field-label" for="trxKet">Keterangan</label>
+              <input type="text" id="trxKet" class="field-input" placeholder="Contoh: Fotokopi presensi / Sumbangan" maxlength="120" required>
+            </div>
+            <div>
+              <label class="field-label" for="trxNominal">Nominal (Rp)</label>
+              <input type="number" id="trxNominal" class="field-input" placeholder="25000" min="100" step="100" required>
+            </div>
+          </div>
+          <div class="trx-form-footer">
+            <button type="submit" class="btn btn-primary">+ Tambah Catatan</button>
+          </div>
+        </form>
+
+        <div id="trxWrap" class="trx-wrap"></div>
+      </section>
+
+      <!-- BAGIAN 3: PANEL PENGURUS (EKSPOR & KELOLA MAHASISWA) -->
+      <section id="pengurusSection" class="pengurus-grid pengurus-only" hidden>
+        <!-- Kartu Ekspor & WA -->
+        <div class="card section-card">
+          <h2 class="section-title">Laporan Resmi &amp; Penagihan</h2>
+          <p class="section-sub">Unduh rekap resmi untuk arsip kelas atau salin daftar penunggak ke WhatsApp.</p>
+
+          <label class="check-option">
+            <input type="checkbox" id="chkSertakanLain" checked>
+            <span>Sertakan Pemasukan Lain, Pengeluaran &amp; Saldo Akhir</span>
+          </label>
+
+          <div class="export-buttons">
+            <button type="button" id="btnExportExcel" class="btn btn-emerald">📊 Ekspor Excel (.xlsx)</button>
+            <button type="button" id="btnExportWord" class="btn btn-indigo">📄 Ekspor Word (.doc A4 Landscape)</button>
+            <button type="button" id="btnSalinWAPanel" class="btn btn-outline">💬 Salin Daftar Penunggak (WA)</button>
+          </div>
+        </div>
+
+        <!-- Kartu Kelola Daftar Mahasiswa -->
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Kelola Nama Mahasiswa (<span id="jumlahMhsLabel">0</span>)</h2>
+              <p class="section-sub">Target kas dan persentase lunas otomatis menyesuaikan jumlah mahasiswa.</p>
+            </div>
+            <button type="button" id="btnMuat25Panel" class="btn btn-amber btn-sm" hidden>✨ Muat 25 Nama Awal</button>
+          </div>
+
+          <form id="formTambahNama" class="inline-form">
+            <input type="text" id="inputNamaBaru" class="field-input" placeholder="Tambah nama mahasiswa baru..." maxlength="70" autocomplete="off">
+            <button type="submit" class="btn btn-primary">Tambah</button>
+          </form>
+
+          <div class="bulk-action-row">
+            <button type="button" id="btnTempelBanyak" class="btn btn-outline btn-sm">📋 Tempel Banyak Nama Sekaligus</button>
+          </div>
+
+          <ul id="listMahasiswa" class="mhs-list"></ul>
+        </div>
+      </section>
+
+      <footer class="fun-footer">
+        <div class="footer-logos">
+          <img src="tut-wuri-handayani-logo-with-white-text-png-b461.png" alt="Tut Wuri Handayani">
+          <img src="universitas-muhammadiyah-malang-logo-png_seeklogo-265503%20(1).png" alt="UMM">
+          <img src="Logo%20PPG%20Calon%20Guru.png" alt="PPG Calon Guru" class="wide">
+          <img src="LOGO-BERMUTU.png" alt="Pendidikan Bermutu Untuk Semua" class="wide">
+        </div>
+        <p class="footer-text">
+          <span class="wiggle-inline" aria-hidden="true">🎓</span>
+          <strong>PPG PGSD Kelas 5 — Universitas Muhammadiyah Malang</strong>
+          <span class="wiggle-inline" aria-hidden="true">✨</span><br>
+          <small>Transparan, rapi, dan semangat menabung bersama • CASH ONLY ke Bendahara</small>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL UMUM -->
+  <dialog id="modalDialog" class="modal-dialog"></dialog>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
